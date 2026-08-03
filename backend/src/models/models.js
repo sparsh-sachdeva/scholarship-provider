@@ -33,11 +33,15 @@ const scholarshipSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    provider: {
+        type: String,
+        required: true
+    },
     description: {
         type: String,
         required: true
     },
-    eligibilityCriteria: {
+    eligibility: {
         type: String,
         required: true
     },
@@ -59,10 +63,17 @@ const scholarshipSchema = new mongoose.Schema({
     },
     status: {
         type: String,
-        enum: ['active', 'inactive'],
+        enum: ['Open', 'Close','Check Official Portal'],
         default: 'active'
+    },
+    amount: {
+        type: String,
+    },
+    featured:{
+        type: Boolean,
+        default: false,
     }
-})
+}, { timestamps: true })
 
 const user = mongoose.model('User', userSchema);
 const scholarship = mongoose.model('Scholarship', scholarshipSchema);

@@ -2,7 +2,7 @@ const express = require('express');
 const userRouter = express.Router();
 const scholarRouter = express.Router();
 const {validate} = require('../middlewares/validate.js');
-const {registerUser, loginUser, getProfile, refreshAccessToken, logoutUser, promoteUserToAdmin, demoteAdminToUser} = require('../controllers/userControllers.js');
+const {registerUser, loginUser, getProfile, getAdminDetails, getAllUsers, refreshAccessToken, logoutUser, promoteUserToAdmin, demoteAdminToUser} = require('../controllers/userControllers.js');
 const {verifyJWT} = require('../middlewares/authMid.js');
 const {registerSchema, loginSchema} = require('../validators/validation.js');
 const {authorize} = require('../middlewares/authorMid.js');
@@ -16,6 +16,8 @@ userRouter.post('/login', validate(loginSchema), loginUser);
 
 userRouter.get('/profile', verifyJWT, getProfile);
 
+userRouter.get('/all', verifyJWT, authorize, getAllUsers);
+
 userRouter.post('/refresh', refreshAccessToken);
 
 userRouter.delete('/logout', verifyJWT, logoutUser);
@@ -27,11 +29,13 @@ userRouter.get("/bookmark", verifyJWT, getBookmarks);
 userRouter.delete("/bookmark/:id", verifyJWT, removeBookmark);
 
 // Scholarship routes
-scholarRouter.post('/', verifyJWT, authorize, postScholarship);
+scholarRouter.get('/admin', verifyJWT, authorize, getAdminDetails);
 
-scholarRouter.patch('/:id', verifyJWT, authorize, updateScholarship);
+scholarRouter.post('/admin/new', verifyJWT, authorize, postScholarship);
 
-scholarRouter.delete('/:id', verifyJWT, authorize, deleteScholarship);
+scholarRouter.patch('/admin/:id', verifyJWT, authorize, updateScholarship);
+
+scholarRouter.delete('/admin/:id', verifyJWT, authorize, deleteScholarship);
 
 //without verifyJWT, anyone can access the scholarship details
 scholarRouter.get('/:id', getScholarshipById);

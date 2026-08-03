@@ -39,7 +39,7 @@ async function loginUser(req, res) {
         const options = {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
-            sameSite: 'strict',
+            sameSite: process.env.NODE_ENV === 'production' ? 'strict' : 'lax',
         };
         return res
         .status(200)
@@ -65,6 +65,29 @@ async function getProfile(req, res) {
     }
 }
 
+async function getAdminDetails(req, res) {
+    try {
+        const adminUser = await user.findById(req.user.id).select('-password -refreshToken');
+        if (!adminUser) {
+            return res.status(404).json({ message: 'Admin not found' });
+        }
+        return res.status(200).json({ admin: adminUser });
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({ message: 'Server error' });
+    }
+}
+
+async function getAllUsers(req, res) {
+    try {
+        const users = await user.find().select('-password -refreshToken').sort({ name: 1 });
+        return res.status(200).json({ users });
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({ message: 'Server error' });
+    }
+}
+
 async function refreshAccessToken(req, res) {
     const { refreshToken } = req.body || req.cookies;
     if (!refreshToken) {
@@ -83,7 +106,7 @@ async function refreshAccessToken(req, res) {
         .cookie('accessToken', newAccessToken, {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
-            sameSite: 'strict',
+            sameSite: process.env.NODE_ENV === 'production' ? 'strict' : 'lax',
         })
         .json({ accessToken: newAccessToken });
     } catch (error) {
@@ -146,4 +169,4 @@ function generateRefreshToken(user) {
     return jwt.sign({ id: user._id, role: user.role }, process.env.REFRESH_TOKEN_SECRET, { expiresIn: '7d' });
 }
 
-module.exports = { registerUser, loginUser , getProfile, refreshAccessToken, logoutUser, promoteUserToAdmin, demoteAdminToUser };
+module.exports = { registerUser, loginUser, getProfile, getAdminDetails, getAllUsers, refreshAccessToken, logoutUser, promoteUserToAdmin, demoteAdminToUser };
