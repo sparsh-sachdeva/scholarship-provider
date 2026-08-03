@@ -3,13 +3,13 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import Profile from "./pages/profile.jsx";
-import Home from "./pages/Home2.jsx";
+import Home from "./pages/home2.jsx";
 import AllScholarships from "./pages/allScholarships.jsx";
 import ScholarshipDetails from "./pages/scholarshipDetail.jsx";
 import Bookmarks from "./pages/bookmarks.jsx";
 import Admin from "./pages/admin.jsx";
 import { getProfile } from "./services/UserApi.js";
-import NotFound from "./pages/NotFound.jsx";
+import NotFound from "./pages/notFound.jsx";
 
 function AdminRoute() {
   const [authorized, setAuthorized] = useState(null);
