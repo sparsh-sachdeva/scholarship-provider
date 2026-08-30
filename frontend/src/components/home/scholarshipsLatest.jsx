@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchScholarships } from "../../services/scholarShipsApi";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { getProfile } from "../../services/UserApi.js";
 
 function LatestScholarship() {

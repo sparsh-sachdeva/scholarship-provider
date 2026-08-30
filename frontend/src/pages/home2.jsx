@@ -1,5 +1,3 @@
-import {Link} from "react-router-dom";
-import { useState } from "react";
 import Hero from "../components/home/hero.jsx";
 import Navbar from "../components/home/navbar.jsx";
 import Footer from "../components/home/Footer.jsx";
